@@ -841,7 +841,7 @@
     // =========================================================================
     // BACKEND API CLIENT
     // =========================================================================
-    async function apiRequest(path, options = {}) {
+    async function  const API_BASE_URL = 'https://campus-placement-portal-cow7.onrender.com';  async function apiRequest(path, options = {}) {   if (window.location.protocol === 'file:') {     throw new Error('Please open the website through its hosted URL.');   }    const fetchOptions = {     credentials: 'include',     headers: {       'Content-Type': 'application/json',       ...(options.headers || {}),     },     ...options,   };    let response;    try {     response = await fetch(`${API_BASE_URL}${path}`, fetchOptions);   } catch (err) {     throw new Error('Could not connect to the backend server.');   }    let payload = {};    try {     payload = await response.json();   } catch (e) {     payload = {};   }    if (!response.ok) {     throw new Error(payload.error || `Request failed (${response.status})`);   }    return payload; }(path, options = {}) {
       if (window.location.protocol === 'file:') {
         throw new Error('Backend not reachable over file://. Open http://127.0.0.1:8000 instead.');
       }
