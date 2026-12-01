@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Placement Cell Portal</title>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            toastIn: {
+              '0%': { opacity: '0', transform: 'translateX(100%)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.25s ease-out forwards',
+            'toast-in': 'toastIn 0.25s ease-out forwards',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body
+  class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: DEDICATED SIGN-IN & ROLE SELECTION LANDING PAGE               -->
+  <!-- ===================================================================== -->
+  <div id="landingView"
+    class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white">
+    <!-- Minimal Landing Header -->
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/30 shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">Campus Placement Cell</h1>
+          <p class="text-xs text-slate-400">Training &amp; Placement Portal</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Landing Content -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8">
+      <div class="w-full max-w-4xl space-y-8 animate-fade-up">
+        <!-- Hero Heading -->
+        <div class="text-center space-y-2">
+          <div id="backendWarningBanner" class="hidden max-w-2xl mx-auto mb-4 p-3.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 text-xs sm:text-sm text-left">
+            <strong>Backend not connected:</strong> Open this portal through the Python server at
+            <a href="http://127.0.0.1:8000" class="underline font-semibold text-white">http://127.0.0.1:8000</a>
+            (do not open <code>index.html</code> directly via <code>file://</code>).
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Are you a Student or a Teacher?</h2>
+        </div>
+
+        <!-- Role Selection Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <!-- Student Role Card -->
+          <button id="roleCardStudent" type="button" onclick="selectLandingRole('student')"
+            class="text-left group p-6 rounded-2xl border-2 transition-all bg-white/5 hover:bg-white/10 border-white/15 focus:outline-none">
+            <div class="flex items-start justify-between">
+              <div
+                class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <span id="roleCheckStudent"
+                class="hidden w-6 h-6 rounded-full bg-indigo-500 text-white flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Student Portal</h3>
+          </button>
+
+          <!-- Teacher Role Card -->
+          <button id="roleCardTeacher" type="button" onclick="selectLandingRole('teacher')"
+            class="text-left group p-6 rounded-2xl border-2 transition-all bg-white/5 hover:bg-white/10 border-white/15 focus:outline-none">
+            <div class="flex items-start justify-between">
+              <div
+                class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span id="roleCheckTeacher"
+                class="hidden w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Teacher / Placement Officer</h3>
+          </button>
+        </div>
+
+        <!-- ==================== STUDENT AUTH PANEL ==================== -->
+        <div id="studentAuthPanel"
+          class="hidden bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+          <!-- Tabs -->
+          <div class="flex border-b border-slate-200 bg-slate-50">
+            <button id="tabStudentSignIn" type="button" onclick="switchStudentAuthTab('signin')"
+              class="flex-1 py-3.5 px-4 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-700 bg-white transition-colors">
+              Student Sign In
+            </button>
+            <button id="tabStudentRegister" type="button" onclick="switchStudentAuthTab('register')"
+              class="flex-1 py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors">
+              New Student Registration
+            </button>
+          </div>
+
+          <!-- Sub-panel A: Student Sign In -->
+          <form id="studentSignInForm" onsubmit="handleStudentSignIn(event)" class="p-6 sm:p-8 space-y-5">
+            <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-900 space-y-1">
+              <p class="font-semibold text-indigo-800">Demo Student Credentials:</p>
+              <div class="flex flex-wrap gap-x-5 gap-y-1">
+                <span>Placed Student: <strong
+                    class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">CS2026001</strong> / PIN
+                  <strong class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">1234</strong></span>
+                <span>Unplaced Student: <strong
+                    class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">EC2026002</strong> / PIN
+                  <strong class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">1234</strong></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Roll Number</label>
+                <input id="loginRollNo" type="text" required placeholder="e.g., CS2026001"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Personal Access PIN (4–6 digits)</label>
+                <input id="loginPin" type="password" inputmode="numeric" maxlength="6" required
+                  placeholder="Enter your PIN"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div id="studentLoginError"
+              class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
+
+            <div class="flex items-center justify-end">
+              <button type="submit"
+                class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                Sign In to Student Portal
+              </button>
+            </div>
+          </form>
+
+          <!-- Sub-panel B: New Student Registration -->
+          <form id="studentRegisterForm" onsubmit="handleStudentRegister(event)" class="hidden p-6 sm:p-8 space-y-5"
+            novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name <span
+                    class="text-rose-500">*</span></label>
+                <input id="regName" type="text" required placeholder="e.g., Neha Kapoor"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Unique Roll Number <span
+                    class="text-rose-500">*</span></label>
+                <input id="regRollNo" type="text" required placeholder="e.g., CS2026099"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address <span
+                    class="text-rose-500">*</span></label>
+                <input id="regEmail" type="email" required placeholder="neha.kapoor@college.edu"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number <span
+                    class="text-rose-500">*</span></label>
+                <input id="regPhone" type="tel" required placeholder="+91 98765 43210"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Department <span
+                    class="text-rose-500">*</span></label>
+                <select id="regDept" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                  <option value="">Select Department</option>
+                  <option value="CSE">CSE</option>
+                  <option value="ECE">ECE</option>
+                  <option value="IT">IT</option>
+                  <option value="ME">ME</option>
+                  <option value="EEE">EEE</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Economics">Economics</option>
+                  <option value="MBA">MBA</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Grad Year <span
+                      class="text-rose-500">*</span></label>
+                  <select id="regGradYear" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">CGPA (0–10) <span
+                      class="text-rose-500">*</span></label>
+                  <input id="regCgpa" type="number" step="0.01" min="0" max="10" required placeholder="8.50"
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Key Skills (comma-separated) <span
+                    class="text-rose-500">*</span></label>
+                <input id="regSkills" type="text" required placeholder="Python, React, SQL, Machine Learning"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Resume / Portfolio URL <span
+                    class="text-slate-400 font-normal">(Optional)</span></label>
+                <input id="regResume" type="url" placeholder="https://github.com/username"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Personal Access PIN (4–6 digits) <span
+                    class="text-rose-500">*</span></label>
+                <input id="regPin" type="password" inputmode="numeric" minlength="4" maxlength="6" required
+                  placeholder="e.g., 4321"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div id="studentRegError"
+              class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
+
+            <div class="flex items-center justify-end">
+              <button type="submit"
+                class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                Register &amp; Enter Student Portal
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ==================== TEACHER AUTH PANEL ==================== -->
+        <div id="teacherAuthPanel"
+          class="hidden bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+            <h3 class="font-bold text-slate-900">Teacher / Placement Officer Sign In</h3>
+          </div>
+          <form onsubmit="handleTeacherSignIn(event)" class="p-6 sm:p-8 space-y-5">
+            <div
+              class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Demo Passcode: <strong
+                  class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-300">teacher123</strong></span>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Faculty Passcode</label>
+              <input id="teacherPasscodeInput" type="password" required placeholder="Enter faculty passcode..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+            </div>
+
+            <div id="teacherLoginError"
+              class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
+
+            <div class="flex items-center justify-end">
+              <button type="submit"
+                class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
+                Sign In to Teacher Portal
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: PRIVATE STUDENT PORTAL (STRICT PRIVACY)                       -->
+  <!-- ===================================================================== -->
+  <div id="studentPortalView" class="hidden min-h-screen flex flex-col">
+    <!-- Student Portal Header (NO Teacher Login / Role Switcher) -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Student Placement Portal</h1>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Private Student View</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span id="studentHeaderBadge"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30"></span>
+          <button onclick="signOut()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 hover:border-rose-500 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Student Portal Dynamic Body (Wiped on Sign Out) -->
+    <main id="studentPortalContent" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: TEACHER / PLACEMENT OFFICER PORTAL                            -->
+  <!-- ===================================================================== -->
+  <div id="teacherPortalView" class="hidden min-h-screen flex flex-col">
+    <!-- Teacher Portal Header -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Placement Officer Dashboard</h1>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Campus Placement Cell Administration</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            Teacher / Officer
+          </span>
+          <button onclick="signOut()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 hover:border-rose-500 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Teacher Portal Dynamic Body (Wiped on Sign Out) -->
+    <main id="teacherPortalContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: STUDENT — ADD NEW PLACEMENT / JOB                            -->
+  <!-- ===================================================================== -->
+  <div id="studentAddPlacementModal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div
+      class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-indigo-900 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">Add New Placement / Job</h3>
+          <p class="text-xs text-indigo-200">Report a new offer or job you have joined</p>
+        </div>
+        <button type="button" onclick="closeModal('studentAddPlacementModal')"
+          class="text-indigo-200 hover:text-white p-1.5 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="studentAddPlacementForm" onsubmit="handleStudentAddPlacement(event)"
+        class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company Name <span
+                class="text-rose-500">*</span></label>
+            <input id="spCompany" type="text" required placeholder="e.g., Google, Amazon, TCS"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Job Role / Designation <span
+                class="text-rose-500">*</span></label>
+            <input id="spRole" type="text" required placeholder="e.g., Software Engineer"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Package (LPA) <span
+                class="text-rose-500">*</span></label>
+            <input id="spPackage" type="number" step="0.1" min="0.1" max="500" required placeholder="e.g., 14.5"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Joining Date <span
+                class="text-rose-500">*</span></label>
+            <input id="spJoiningDate" type="date" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Employment Type <span
+                class="text-rose-500">*</span></label>
+            <select id="spType" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="Full-Time">Full-Time</option>
+              <option value="Internship">Internship</option>
+              <option value="PPO">PPO (Pre-Placement Offer)</option>
+              <option value="Off-Campus">Off-Campus</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Job Status <span
+                class="text-rose-500">*</span></label>
+            <select id="spStatus" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+              <option value="Joined">Joined</option>
+              <option value="Offer Accepted">Offer Accepted</option>
+              <option value="Upcoming Joining">Upcoming Joining</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Work Location <span
+                class="text-slate-400 font-normal">(Optional)</span></label>
+            <input id="spLocation" type="text" placeholder="e.g., Bengaluru, Hybrid, Remote"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Offer Letter / Proof Link <span
+                class="text-slate-400 font-normal">(Optional)</span></label>
+            <input id="spOfferLink" type="url" placeholder="https://drive.google.com/..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Additional Details <span
+              class="text-slate-400 font-normal">(Optional)</span></label>
+          <textarea id="spNotes" rows="2" placeholder="Team name, campus vs off-campus drive notes, etc."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"></textarea>
+        </div>
+
+        <div id="spError"
+          class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('studentAddPlacementModal')"
+            class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium">Cancel</button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">Save
+            Placement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TEACHER — EDIT STUDENT & MANAGE PLACEMENTS                   -->
+  <!-- ===================================================================== -->
+  <div id="teacherEditModal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div
+      class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 id="teModalTitle" class="font-bold text-lg">Edit Student Profile &amp; Placements</h3>
+          <p class="text-xs text-slate-300">Faculty Administration — Verify jobs, edit details, and manage feedback</p>
+        </div>
+        <button type="button" onclick="closeModal('teacherEditModal')"
+          class="text-slate-400 hover:text-white p-1.5 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="teacherEditForm" onsubmit="handleTeacherEditSubmit(event)"
+        class="p-6 overflow-y-auto space-y-6 text-sm">
+        <input type="hidden" id="teId" />
+
+        <!-- Section 1: Student Profile Details -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600">1. Student Profile &amp; Verification
+            </h4>
+            <label
+              class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200">
+              <input id="teVerified" type="checkbox"
+                class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+              <span class="text-xs font-semibold text-sky-900">Profile Verified by Placement Cell</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Full Name *</label>
+              <input id="teName" type="text" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Roll Number *</label>
+              <input id="teRollNo" type="text" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm uppercase" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Placement Status</label>
+              <select id="teStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="Looking">Looking</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interviewing">Interviewing</option>
+                <option value="Placed">Placed</option>
+                <option value="Not Eligible">Not Eligible</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Department</label>
+              <select id="teDept" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="IT">IT</option>
+                <option value="ME">ME</option>
+                <option value="EEE">EEE</option>
+                <option value="Civil">Civil</option>
+                <option value="Economics">Economics</option>
+                <option value="MBA">MBA</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Graduation Year</label>
+              <select id="teGradYear" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">CGPA (0–10) *</label>
+              <input id="teCgpa" type="number" step="0.01" min="0" max="10" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Email *</label>
+              <input id="teEmail" type="email" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Phone *</label>
+              <input id="tePhone" type="tel" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Resume / Portfolio URL</label>
+              <input id="teResume" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-medium text-slate-700 mb-1">Key Skills (comma-separated) *</label>
+              <input id="teSkills" type="text" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 2: Manage Student's Placements -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600">2. Student Placements &amp; Job
+                History</h4>
+              <p class="text-xs text-slate-500">Verify student-submitted jobs, edit offers, or add a new placement on
+                their behalf.</p>
+            </div>
+            <button type="button" onclick="toggleTeacherAddPlacementForm()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors">
+              + Add Placement
+            </button>
+          </div>
+
+          <!-- Inline Add Placement Sub-form (Teacher) -->
+          <div id="teacherInlineAddPlacement"
+            class="hidden p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+            <p class="text-xs font-bold text-indigo-900">Add New Placement Record (Auto-verified)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="tpNewCompany" type="text" placeholder="Company Name *"
+                class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+              <input id="tpNewRole" type="text" placeholder="Job Role *"
+                class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+              <input id="tpNewPackage" type="number" step="0.1" min="0.1" placeholder="Package LPA *"
+                class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+              <input id="tpNewDate" type="date" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs" />
+              <select id="tpNewType" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs">
+                <option value="Full-Time">Full-Time</option>
+                <option value="Internship">Internship</option>
+                <option value="PPO">PPO</option>
+                <option value="Off-Campus">Off-Campus</option>
+              </select>
+              <select id="tpNewStatus" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs">
+                <option value="Joined">Joined</option>
+                <option value="Offer Accepted">Offer Accepted</option>
+                <option value="Upcoming Joining">Upcoming Joining</option>
+              </select>
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="toggleTeacherAddPlacementForm(false)"
+                class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-medium">Cancel</button>
+              <button type="button" onclick="teacherAddPlacementToDraft()"
+                class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Add
+                to List</button>
+            </div>
+          </div>
+
+          <!-- Placements List inside Teacher Edit Modal -->
+          <div id="tePlacementsList" class="space-y-2.5"></div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 3: Feedback & Private Notes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
+            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
+              Public Feedback (Visible to Student)
+            </label>
+            <textarea id="tePublicFeedback" rows="3"
+              placeholder="Share interview feedback, next steps, or congratulations..."
+              class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">
+              Private Internal Notes (Faculty Only — Hidden from Student)
+            </label>
+            <textarea id="tePrivateNotes" rows="3"
+              placeholder="Internal placement committee remarks, offer verification details..."
+              class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"></textarea>
+          </div>
+        </div>
+
+        <div id="teErrorBox"
+          class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('teacherEditModal')"
+            class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium">Cancel</button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">Save
+            All Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: TEACHER — ADD NEW STUDENT                                    -->
+  <!-- ===================================================================== -->
+  <div id="teacherAddStudentModal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div
+      class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">Add New Student</h3>
+          <p class="text-xs text-slate-300">Create a student profile directly from the Placement Cell</p>
+        </div>
+        <button type="button" onclick="closeModal('teacherAddStudentModal')"
+          class="text-slate-400 hover:text-white p-1.5 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="teacherAddStudentForm" onsubmit="handleTeacherAddStudent(event)"
+        class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="tasName" type="text" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Roll Number *</label>
+            <input id="tasRollNo" type="text" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
+            <input id="tasEmail" type="email" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone *</label>
+            <input id="tasPhone" type="tel" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Department *</label>
+            <select id="tasDept" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="IT">IT</option>
+              <option value="ME">ME</option>
+              <option value="EEE">EEE</option>
+              <option value="Civil">Civil</option>
+              <option value="Economics">Economics</option>
+              <option value="MBA">MBA</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Grad Year</label>
+              <select id="tasGradYear" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">CGPA *</label>
+              <input id="tasCgpa" type="number" step="0.01" min="0" max="10" required
+                class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Skills (comma-separated) *</label>
+            <input id="tasSkills" type="text" required placeholder="Java, SQL, React"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Default Access PIN (4–6 digits) *</label>
+            <input id="tasPin" type="text" value="1234" minlength="4" maxlength="6" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Resume URL</label>
+            <input id="tasResume" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div id="tasError"
+          class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('teacherAddStudentModal')"
+            class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium">Cancel</button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">Create
+            Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: CUSTOM CONFIRMATION DIALOG                                   -->
+  <!-- ===================================================================== -->
+  <div id="confirmModal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-6 space-y-4 animate-fade-up">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="font-bold text-slate-900 text-base">Confirm Action</h3>
+          <p id="confirmMessage" class="text-xs text-slate-500 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeModal('confirmModal')"
+          class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium">Cancel</button>
+        <button id="confirmActionBtn" type="button"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // CONSTANTS & STATE
+    // =========================================================================
+    let students = []; // Populated for Teacher Dashboard via /api/teacher/students
+    let currentStudent = null; // Populated for logged-in Student via /api/auth/*
+    let currentSession = null; // { role: 'student', studentId: string } | { role: 'teacher' }
+    let teacherFilters = { query: '', dept: 'ALL', status: 'ALL', verification: 'ALL' };
+    let draftPlacements = []; // Working copy inside Teacher Edit Modal
+
+    // =========================================================================
+    // BACKEND API CLIENT
+    // =========================================================================
+    async function apiRequest(path, options = {}) {
+      if (window.location.protocol === 'file:') {
+        throw new Error('Backend not reachable over file://. Open http://127.0.0.1:8000 instead.');
+      }
+      const fetchOptions = {
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {}),
+        },
+        ...options,
+      };
+      let response;
+      try {
+        response = await fetch(path, fetchOptions);
+      } catch (err) {
+        throw new Error('Could not connect to the backend server. Make sure server.py is running.');
+      }
+      let payload = {};
+      try {
+        payload = await response.json();
+      } catch (e) {
+        payload = {};
+      }
+      if (!response.ok) {
+        throw new Error(payload.error || `Request failed (${response.status})`);
+      }
+      return payload;
+    }
+
+    // Helper: Get active/current placement for a student
+    function getActivePlacement(student) {
+      if (!student.placements || student.placements.length === 0) return null;
+      return student.placements.find((p) => p.isCurrent) || student.placements[0];
+    }
+
+    // Helper: Check if student has any placement pending teacher verification
+    function hasPendingPlacementReview(student) {
+      return Array.isArray(student.placements) && student.placements.some((p) => !p.verifiedByTeacher);
+    }
+
+    // =========================================================================
+    // LANDING PAGE & AUTHENTICATION
+    // =========================================================================
+    function selectLandingRole(role) {
+      const stuCard = document.getElementById('roleCardStudent');
+      const teaCard = document.getElementById('roleCardTeacher');
+      const stuCheck = document.getElementById('roleCheckStudent');
+      const teaCheck = document.getElementById('roleCheckTeacher');
+      const stuPanel = document.getElementById('studentAuthPanel');
+      const teaPanel = document.getElementById('teacherAuthPanel');
+
+      if (role === 'student') {
+        stuCard.className = 'text-left group p-6 rounded-2xl border-2 transition-all bg-indigo-500/15 border-indigo-400 shadow-lg shadow-indigo-500/10 focus:outline-none';
+        teaCard.className = 'text-left group p-6 rounded-2xl border-2 transition-all bg-white/5 hover:bg-white/10 border-white/15 focus:outline-none';
+        stuCheck.classList.remove('hidden');
+        teaCheck.classList.add('hidden');
+        stuPanel.classList.remove('hidden');
+        teaPanel.classList.add('hidden');
+        switchStudentAuthTab('signin');
+      } else {
+        teaCard.className = 'text-left group p-6 rounded-2xl border-2 transition-all bg-amber-500/15 border-amber-400 shadow-lg shadow-amber-500/10 focus:outline-none';
+        stuCard.className = 'text-left group p-6 rounded-2xl border-2 transition-all bg-white/5 hover:bg-white/10 border-white/15 focus:outline-none';
+        teaCheck.classList.remove('hidden');
+        stuCheck.classList.add('hidden');
+        teaPanel.classList.remove('hidden');
+        stuPanel.classList.add('hidden');
+        document.getElementById('teacherLoginError').classList.add('hidden');
+        document.getElementById('teacherPasscodeInput').value = '';
+        setTimeout(() => document.getElementById('teacherPasscodeInput').focus(), 60);
+      }
+    }
+
+    function switchStudentAuthTab(tab) {
+      const signInTab = document.getElementById('tabStudentSignIn');
+      const regTab = document.getElementById('tabStudentRegister');
+      const signInForm = document.getElementById('studentSignInForm');
+      const regForm = document.getElementById('studentRegisterForm');
+
+      document.getElementById('studentLoginError').classList.add('hidden');
+      document.getElementById('studentRegError').classList.add('hidden');
+
+      if (tab === 'signin') {
+        signInTab.className = 'flex-1 py-3.5 px-4 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-700 bg-white transition-colors';
+        regTab.className = 'flex-1 py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors';
+        signInForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+      } else {
+        regTab.className = 'flex-1 py-3.5 px-4 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-700 bg-white transition-colors';
+        signInTab.className = 'flex-1 py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors';
+        regForm.classList.remove('hidden');
+        signInForm.classList.add('hidden');
+      }
+    }
+
+    async function handleStudentSignIn(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('studentLoginError');
+      errEl.classList.add('hidden');
+
+      const rollNo = document.getElementById('loginRollNo').value.trim().toUpperCase();
+      const pin = document.getElementById('loginPin').value.trim();
+
+      try {
+        const data = await apiRequest('/api/auth/student/login', {
+          method: 'POST',
+          body: JSON.stringify({ rollNo, pin }),
+        });
+        document.getElementById('studentSignInForm').reset();
+        enterStudentPortal(data.student);
+        showToast(`Welcome back, ${data.student.name}!`, 'success');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleStudentRegister(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('studentRegError');
+      errEl.classList.add('hidden');
+
+      const name = document.getElementById('regName').value.trim();
+      const rollNo = document.getElementById('regRollNo').value.trim().toUpperCase();
+      const email = document.getElementById('regEmail').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const department = document.getElementById('regDept').value;
+      const gradYear = document.getElementById('regGradYear').value;
+      const cgpa = parseFloat(document.getElementById('regCgpa').value);
+      const skillsRaw = document.getElementById('regSkills').value.trim();
+      const resumeUrl = document.getElementById('regResume').value.trim();
+      const pin = document.getElementById('regPin').value.trim();
+
+      if (!name || !rollNo || !email || !phone || !department || isNaN(cgpa) || !skillsRaw || !pin) {
+        errEl.textContent = 'Please fill in all required fields marked with *.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (cgpa < 0 || cgpa > 10) {
+        errEl.textContent = 'CGPA must be between 0.0 and 10.0.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{4,6}$/.test(pin)) {
+        errEl.textContent = 'Personal Access PIN must be 4 to 6 numeric digits.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const data = await apiRequest('/api/auth/student/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            name,
+            rollNo,
+            email,
+            phone,
+            department,
+            gradYear,
+            cgpa,
+            skills: skillsRaw.split(',').map((s) => s.trim()).filter(Boolean),
+            resumeUrl,
+            pin,
+          }),
+        });
+        document.getElementById('studentRegisterForm').reset();
+        enterStudentPortal(data.student);
+        showToast('Registration successful! Welcome to your Student Portal.', 'success');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleTeacherSignIn(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('teacherLoginError');
+      errEl.classList.add('hidden');
+
+      const passcode = document.getElementById('teacherPasscodeInput').value.trim();
+      try {
+        await apiRequest('/api/auth/teacher/login', {
+          method: 'POST',
+          body: JSON.stringify({ passcode }),
+        });
+        document.getElementById('teacherPasscodeInput').value = '';
+        await enterTeacherPortal();
+        showToast('Signed in to Teacher / Placement Officer Portal.', 'success');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    // Strict Privacy Routing & DOM Wiping
+    function enterStudentPortal(student) {
+      // Wipe teacher DOM and state completely
+      students = [];
+      currentStudent = student;
+      document.getElementById('teacherPortalContent').innerHTML = '';
+      document.getElementById('teacherPortalView').classList.add('hidden');
+      document.getElementById('landingView').classList.add('hidden');
+
+      currentSession = { role: 'student', studentId: student.id };
+      document.getElementById('studentPortalView').classList.remove('hidden');
+      renderStudentPortal();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    async function enterTeacherPortal() {
+      const data = await apiRequest('/api/teacher/students');
+      students = data.students || [];
+      currentStudent = null;
+
+      // Wipe student DOM completely
+      document.getElementById('studentPortalContent').innerHTML = '';
+      document.getElementById('studentPortalView').classList.add('hidden');
+      document.getElementById('landingView').classList.add('hidden');
+
+      currentSession = { role: 'teacher' };
+      document.getElementById('teacherPortalView').classList.remove('hidden');
+      renderTeacherPortal();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    async function signOut() {
+      try {
+        await apiRequest('/api/auth/logout', { method: 'POST' });
+      } catch (err) {
+        console.error('Logout error:', err);
+      }
+      // Immediately wipe both portal DOMs & client memory for strict privacy
+      students = [];
+      currentStudent = null;
+      document.getElementById('studentPortalContent').innerHTML = '';
+      document.getElementById('teacherPortalContent').innerHTML = '';
+      document.getElementById('studentPortalView').classList.add('hidden');
+      document.getElementById('teacherPortalView').classList.add('hidden');
+      currentSession = null;
+
+      document.getElementById('landingView').classList.remove('hidden');
+      showToast('You have been signed out securely.', 'info');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // =========================================================================
+    // PRIVATE STUDENT PORTAL RENDERING & PLACEMENT REPORTING
+    // =========================================================================
+    function renderStudentPortal() {
+      if (!currentSession || currentSession.role !== 'student' || !currentStudent) return;
+      const student = currentStudent;
+
+      document.getElementById('studentHeaderBadge').textContent = `${student.name} (${student.rollNo})`;
+
+      const activePlc = getActivePlacement(student);
+      const skillsHtml = student.skills
+        .map((sk) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${escapeHtml(sk)}</span>`)
+        .join('');
+
+      const resumeHtml = student.resumeUrl
+        ? `<a href="${escapeHtml(student.resumeUrl)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium break-all">${escapeHtml(student.resumeUrl)}</a>`
+        : `<span class="text-slate-400 italic">Not provided</span>`;
+
+      // Render Placements & Job History Timeline
+      let placementsHtml = '';
+      if (!student.placements || student.placements.length === 0) {
+        placementsHtml = `
+          <div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/60">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h4 class="text-sm font-bold text-slate-800">No Placements Recorded Yet</h4>
+          </div>
+        `;
+      } else {
+        placementsHtml = student.placements
+          .map((p) => {
+            const isCurrent = p.isCurrent;
+            const verifyBadge = p.verifiedByTeacher
+              ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                  Verified by Cell
+                </span>`
+              : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Pending Teacher Verification
+                </span>`;
+
+            return `
+              <div class="p-5 rounded-2xl border ${isCurrent ? 'border-indigo-300 bg-indigo-50/30 ring-1 ring-indigo-100' : 'border-slate-200 bg-white'} transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h4 class="text-base font-bold text-slate-900">${escapeHtml(p.company)}</h4>
+                      ${isCurrent ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white">Current Job</span>` : ''}
+                      ${verifyBadge}
+                    </div>
+                    <p class="text-sm font-semibold text-indigo-700 mt-0.5">${escapeHtml(p.role)}</p>
+                  </div>
+                  <div class="sm:text-right shrink-0">
+                    <div class="text-lg font-extrabold text-emerald-700">${Number(p.packageLpa).toFixed(1)} LPA</div>
+                    <div class="text-xs text-slate-500">${escapeHtml(p.employmentType)} &bull; ${escapeHtml(p.jobStatus)}</div>
+                  </div>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span><strong>Joining Date:</strong> ${formatDate(p.joiningDate)}</span>
+                    ${p.location ? `<span><strong>Location:</strong> ${escapeHtml(p.location)}</span>` : ''}
+                    ${p.offerLink ? `<a href="${escapeHtml(p.offerLink)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">View Offer Link &rarr;</a>` : ''}
+                  </div>
+                  ${!isCurrent ? `<button type="button" onclick="setStudentCurrentJob('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 font-semibold transition-colors">Mark as Current Job</button>` : ''}
+                </div>
+                ${p.notes ? `<p class="mt-2 text-xs text-slate-500 bg-white/80 p-2.5 rounded-lg border border-slate-100">${escapeHtml(p.notes)}</p>` : ''}
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const container = document.getElementById('studentPortalContent');
+      container.innerHTML = `
+        <!-- Welcome & Profile Summary Card -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-900 to-indigo-900 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${escapeHtml(student.name)}</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-white/15 text-indigo-100">${escapeHtml(student.rollNo)}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">${escapeHtml(student.department)} &bull; Class of ${escapeHtml(student.gradYear)} &bull; CGPA ${Number(student.cgpa).toFixed(2)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold border ${getStatusBadgeClasses(student.status)}">${escapeHtml(student.status)}</span>
+              ${student.verified
+          ? `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/30">Profile Verified</span>`
+          : `<span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 border border-white/15">Verification Pending</span>`
+        }
+            </div>
+          </div>
+
+          <div class="p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <p class="text-xs text-slate-500">Email</p>
+                <p class="font-medium text-slate-800 truncate mt-0.5">${escapeHtml(student.email)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <p class="text-xs text-slate-500">Phone</p>
+                <p class="font-medium text-slate-800 mt-0.5">${escapeHtml(student.phone)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <p class="text-xs text-slate-500">Current / Latest Offer</p>
+                <p class="font-semibold text-slate-900 mt-0.5">
+                  ${activePlc ? `${escapeHtml(activePlc.company)} (${Number(activePlc.packageLpa).toFixed(1)} LPA)` : '<span class="text-slate-400 font-normal">None yet</span>'}
+                </p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <p class="text-xs text-slate-500">Resume / Portfolio</p>
+                <div class="mt-0.5 text-xs truncate">${resumeHtml}</div>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Skills</p>
+              <div class="flex flex-wrap gap-1.5">${skillsHtml}</div>
+            </div>
+
+            <!-- Public Feedback from Placement Cell (NEVER renders privateNotes) -->
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Placement Cell Public Feedback</p>
+              <p class="text-sm text-slate-700">
+                ${student.publicFeedback ? escapeHtml(student.publicFeedback) : '<span class="text-slate-400 italic">No feedback posted by the Placement Cell yet.</span>'}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Placements & Job History Section -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">My Placements &amp; Job History</h3>
+            </div>
+            <button
+              type="button"
+              onclick="openStudentAddPlacementModal()"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              + Add New Placement
+            </button>
+          </div>
+
+          <div class="space-y-3.5">
+            ${placementsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    function openStudentAddPlacementModal() {
+      document.getElementById('studentAddPlacementForm').reset();
+      document.getElementById('spJoiningDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('spError').classList.add('hidden');
+      openModal('studentAddPlacementModal');
+    }
+
+    async function handleStudentAddPlacement(event) {
+      event.preventDefault();
+      if (!currentSession || currentSession.role !== 'student') return;
+
+      const errEl = document.getElementById('spError');
+      errEl.classList.add('hidden');
+
+      const company = document.getElementById('spCompany').value.trim();
+      const role = document.getElementById('spRole').value.trim();
+      const packageLpa = parseFloat(document.getElementById('spPackage').value);
+      const joiningDate = document.getElementById('spJoiningDate').value;
+      const employmentType = document.getElementById('spType').value;
+      const jobStatus = document.getElementById('spStatus').value;
+      const location = document.getElementById('spLocation').value.trim();
+      const offerLink = document.getElementById('spOfferLink').value.trim();
+      const notes = document.getElementById('spNotes').value.trim();
+
+      if (!company || !role || isNaN(packageLpa) || packageLpa <= 0 || !joiningDate) {
+        errEl.textContent = 'Please provide a valid Company Name, Job Role, Package (LPA > 0), and Joining Date.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const data = await apiRequest('/api/student/placements', {
+          method: 'POST',
+          body: JSON.stringify({
+            company,
+            role,
+            packageLpa: Number(packageLpa.toFixed(2)),
+            joiningDate,
+            employmentType,
+            location,
+            jobStatus,
+            offerLink,
+            notes,
+          }),
+        });
+        currentStudent = data.student;
+        closeModal('studentAddPlacementModal');
+        renderStudentPortal();
+        showToast(`Added ${company} (${role}) to your placements! Pending teacher verification.`, 'success');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function setStudentCurrentJob(placementId) {
+      if (!currentSession || currentSession.role !== 'student') return;
+      try {
+        const data = await apiRequest(`/api/student/placements/${encodeURIComponent(placementId)}/current`, {
+          method: 'PUT',
+          body: JSON.stringify({}),
+        });
+        currentStudent = data.student;
+        renderStudentPortal();
+        showToast('Updated your current active job.', 'info');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // TEACHER / PLACEMENT OFFICER PORTAL RENDERING
+    // =========================================================================
+    function renderTeacherPortal() {
+      if (!currentSession || currentSession.role !== 'teacher') return;
+
+      // Compute KPIs
+      const total = students.length;
+      const placedStudents = students.filter((s) => s.status === 'Placed');
+      const placedCount = placedStudents.length;
+      const rate = total > 0 ? Math.round((placedCount / total) * 100) : 0;
+      const avgCgpa = total > 0 ? (students.reduce((sum, s) => sum + Number(s.cgpa || 0), 0) / total).toFixed(2) : '0.00';
+      const verifiedCount = students.filter((s) => s.verified).length;
+      const pendingReviewCount = students.filter(hasPendingPlacementReview).length;
+
+      // Highest & Average Package across active/highest offers of placed students
+      const packages = [];
+      students.forEach((s) => {
+        const active = getActivePlacement(s);
+        if (active && active.packageLpa > 0) packages.push(Number(active.packageLpa));
+      });
+      const highestPkg = packages.length > 0 ? Math.max(...packages).toFixed(1) : '0.0';
+      const avgPkg = packages.length > 0 ? (packages.reduce((a, b) => a + b, 0) / packages.length).toFixed(1) : '0.0';
+
+      const container = document.getElementById('teacherPortalContent');
+      container.innerHTML = `
+        <!-- Top Header & Action Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Placement Cell Directory</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openTeacherAddStudentModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              + Add Student
+            </button>
+            <button onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm transition-colors">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Students</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${total}</p>
+            <p class="text-xs text-slate-400 mt-1">Registered profiles</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Placed &amp; Rate</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <p class="text-2xl font-extrabold text-emerald-600">${placedCount}</p>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${rate}%</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Offers secured</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Average CGPA</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${avgCgpa}</p>
+            <p class="text-xs text-slate-400 mt-1">Out of 10.0 scale</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Highest / Avg Pkg</p>
+            <p class="text-2xl font-extrabold text-indigo-600 mt-1">${highestPkg} <span class="text-xs font-semibold text-slate-400">LPA</span></p>
+            <p class="text-xs text-slate-500 mt-1">Avg: <strong>${avgPkg} LPA</strong></p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Verified Profiles</p>
+            <p class="text-2xl font-extrabold text-sky-600 mt-1">${verifiedCount} <span class="text-xs font-normal text-slate-400">/ ${total}</span></p>
+            ${pendingReviewCount > 0
+          ? `<p class="text-xs font-semibold text-amber-600 mt-1">${pendingReviewCount} job${pendingReviewCount > 1 ? 's' : ''} awaiting review</p>`
+          : `<p class="text-xs text-emerald-600 mt-1">All jobs reviewed</p>`
+        }
+          </div>
+        </div>
+
+        <!-- Live Search & Filter Bar -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+            <div class="lg:col-span-5 relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                id="tSearchInput"
+                type="text"
+                value="${escapeHtml(teacherFilters.query)}"
+                placeholder="Search Name, Roll No, Company, Role, or Skills..."
+                oninput="updateTeacherFilter('query', this.value)"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+              />
+            </div>
+            <div class="lg:col-span-2">
+              <select onchange="updateTeacherFilter('dept', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-700 focus:bg-white">
+                <option value="ALL" ${teacherFilters.dept === 'ALL' ? 'selected' : ''}>All Depts</option>
+                ${['CSE', 'ECE', 'IT', 'ME', 'EEE', 'Civil', 'Economics', 'MBA'].map((d) => `<option value="${d}" ${teacherFilters.dept === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+            </div>
+            <div class="lg:col-span-2">
+              <select onchange="updateTeacherFilter('status', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-700 focus:bg-white">
+                <option value="ALL" ${teacherFilters.status === 'ALL' ? 'selected' : ''}>All Status</option>
+                ${['Looking', 'Shortlisted', 'Interviewing', 'Placed', 'Not Eligible'].map((st) => `<option value="${st}" ${teacherFilters.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+            <div class="lg:col-span-3">
+              <select onchange="updateTeacherFilter('verification', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-700 focus:bg-white">
+                <option value="ALL" ${teacherFilters.verification === 'ALL' ? 'selected' : ''}>All Verification</option>
+                <option value="VERIFIED" ${teacherFilters.verification === 'VERIFIED' ? 'selected' : ''}>Verified Profiles</option>
+                <option value="PENDING_PROFILE" ${teacherFilters.verification === 'PENDING_PROFILE' ? 'selected' : ''}>Pending Profile</option>
+                <option value="PENDING_PLACEMENT" ${teacherFilters.verification === 'PENDING_PLACEMENT' ? 'selected' : ''}>Pending Placement Review</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Directory Table -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-semibold text-slate-800 text-sm">Registered Students</h3>
+            <span id="teacherTableCount" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">0 records</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-5">Student &amp; Roll No</th>
+                  <th class="py-3.5 px-4">Dept &amp; CGPA</th>
+                  <th class="py-3.5 px-4">Status &amp; Current Placement</th>
+                  <th class="py-3.5 px-4">Profile Verified</th>
+                  <th class="py-3.5 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+          <div id="teacherEmptyState" class="hidden py-12 px-4 text-center">
+            <p class="text-sm font-semibold text-slate-700">No students match your filters.</p>
+            <button onclick="resetTeacherFilters()" class="mt-3 px-4 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100">Clear Filters</button>
+          </div>
+        </div>
+      `;
+
+      renderTeacherTableRows();
+    }
+
+    function getFilteredTeacherStudents() {
+      const q = teacherFilters.query.trim().toLowerCase();
+      return students.filter((s) => {
+        const matchesQ =
+          !q ||
+          s.name.toLowerCase().includes(q) ||
+          s.rollNo.toLowerCase().includes(q) ||
+          s.skills.some((sk) => sk.toLowerCase().includes(q)) ||
+          (s.placements && s.placements.some((p) => p.company.toLowerCase().includes(q) || p.role.toLowerCase().includes(q)));
+
+        const matchesDept = teacherFilters.dept === 'ALL' || s.department === teacherFilters.dept;
+        const matchesStatus = teacherFilters.status === 'ALL' || s.status === teacherFilters.status;
+        const matchesVerif =
+          teacherFilters.verification === 'ALL' ||
+          (teacherFilters.verification === 'VERIFIED' && s.verified) ||
+          (teacherFilters.verification === 'PENDING_PROFILE' && !s.verified) ||
+          (teacherFilters.verification === 'PENDING_PLACEMENT' && hasPendingPlacementReview(s));
+
+        return matchesQ && matchesDept && matchesStatus && matchesVerif;
+      });
+    }
+
+    function renderTeacherTableRows() {
+      const filtered = getFilteredTeacherStudents();
+      const tbody = document.getElementById('teacherTableBody');
+      const empty = document.getElementById('teacherEmptyState');
+      const badge = document.getElementById('teacherTableCount');
+      if (!tbody) return;
+
+      badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'record' : 'records'}`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = filtered
+        .map((s) => {
+          const active = getActivePlacement(s);
+          const extraJobs = s.placements && s.placements.length > 1 ? s.placements.length - 1 : 0;
+          const pendingJob = hasPendingPlacementReview(s);
+
+          const placementDetails = active
+            ? `
+              <div class="mt-1 text-xs">
+                <span class="font-semibold text-slate-800">${escapeHtml(active.company)}</span>
+                <span class="text-slate-500"> &bull; ${escapeHtml(active.role)}</span>
+                <div class="text-emerald-700 font-semibold mt-0.5">
+                  ${Number(active.packageLpa).toFixed(1)} LPA
+                  <span class="text-slate-400 font-normal">&bull; Joining ${formatDate(active.joiningDate)}</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mt-1">
+                  ${extraJobs > 0 ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">+${extraJobs} previous</span>` : ''}
+                  ${pendingJob ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-semibold">New Job Pending Review</span>` : ''}
+                </div>
+              </div>
+            `
+            : `<div class="text-xs text-slate-400 mt-1">No placement recorded</div>`;
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-3.5 px-5">
+                <div class="font-semibold text-slate-900">${escapeHtml(s.name)}</div>
+                <div class="text-xs text-slate-500 font-mono mt-0.5">${escapeHtml(s.rollNo)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(s.email)}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(s.department)}</span>
+                <div class="text-xs font-semibold text-slate-800 mt-1">${Number(s.cgpa).toFixed(2)} CGPA</div>
+                <div class="text-[11px] text-slate-400">Batch ${escapeHtml(s.gradYear)}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getStatusBadgeClasses(s.status)}">
+                  ${escapeHtml(s.status)}
+                </span>
+                ${placementDetails}
+              </td>
+              <td class="py-3.5 px-4">
+                <button
+                  type="button"
+                  onclick="toggleStudentVerification('${s.id}')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${s.verified
+              ? 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'
+              : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+            }"
+                  title="Click to toggle profile verification"
+                >
+                  ${s.verified ? 'Verified' : 'Pending'}
+                </button>
+              </td>
+              <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button onclick="openTeacherEditModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors">Edit / Review</button>
+                  <button onclick="openConfirmModal('delete', '${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition-colors">Delete</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function updateTeacherFilter(key, value) {
+      teacherFilters[key] = value;
+      renderTeacherTableRows();
+    }
+
+    function resetTeacherFilters() {
+      teacherFilters = { query: '', dept: 'ALL', status: 'ALL', verification: 'ALL' };
+      renderTeacherPortal();
+    }
+
+    async function toggleStudentVerification(id) {
+      try {
+        const data = await apiRequest(`/api/teacher/students/${encodeURIComponent(id)}/verify`, {
+          method: 'PATCH',
+          body: JSON.stringify({}),
+        });
+        const idx = students.findIndex((item) => item.id === id);
+        if (idx !== -1) students[idx] = data.student;
+        renderTeacherPortal();
+        showToast(`${data.student.name}'s profile marked as ${data.student.verified ? 'Verified' : 'Pending'}.`, 'info');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // TEACHER EDIT MODAL & PLACEMENT MANAGEMENT
+    // =========================================================================
+    function openTeacherEditModal(id) {
+      const s = students.find((item) => item.id === id);
+      if (!s) return;
+
+      document.getElementById('teId').value = s.id;
+      document.getElementById('teModalTitle').textContent = `Edit ${s.name} (${s.rollNo})`;
+      document.getElementById('teName').value = s.name;
+      document.getElementById('teRollNo').value = s.rollNo;
+      document.getElementById('teStatus').value = s.status;
+      document.getElementById('teDept').value = s.department;
+      document.getElementById('teGradYear').value = s.gradYear;
+      document.getElementById('teCgpa').value = s.cgpa;
+      document.getElementById('teEmail').value = s.email;
+      document.getElementById('tePhone').value = s.phone;
+      document.getElementById('teResume').value = s.resumeUrl || '';
+      document.getElementById('teSkills').value = s.skills.join(', ');
+      document.getElementById('teVerified').checked = Boolean(s.verified);
+      document.getElementById('tePublicFeedback').value = s.publicFeedback || '';
+      document.getElementById('tePrivateNotes').value = s.privateNotes || '';
+      document.getElementById('teErrorBox').classList.add('hidden');
+      document.getElementById('teacherInlineAddPlacement').classList.add('hidden');
+
+      draftPlacements = JSON.parse(JSON.stringify(s.placements || []));
+      renderDraftPlacements();
+      openModal('teacherEditModal');
+    }
+
+    function renderDraftPlacements() {
+      const listEl = document.getElementById('tePlacementsList');
+      if (draftPlacements.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 italic p-3 rounded-xl bg-slate-50 border border-slate-100">No placements recorded for this student.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = draftPlacements
+        .map((p, index) => `
+          <div class="p-3.5 rounded-xl border ${p.verifiedByTeacher ? 'border-slate-200 bg-slate-50/70' : 'border-amber-300 bg-amber-50/40'} space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-800">#${index + 1}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${p.addedBy === 'Student' ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-700'}">
+                  Added by ${escapeHtml(p.addedBy || 'Teacher')}
+                </span>
+                ${p.isCurrent ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white">Current</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleDraftPlacementVerify('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${p.verifiedByTeacher
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+            : 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200'
+          }">
+                  ${p.verifiedByTeacher ? '✓ Verified' : 'Verify Job'}
+                </button>
+                <button type="button" onclick="removeDraftPlacement('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Remove</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input type="text" value="${escapeHtml(p.company)}" oninput="updateDraftPlacementField('${p.id}', 'company', this.value)" placeholder="Company" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
+              <input type="text" value="${escapeHtml(p.role)}" oninput="updateDraftPlacementField('${p.id}', 'role', this.value)" placeholder="Role" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
+              <input type="number" step="0.1" value="${p.packageLpa}" oninput="updateDraftPlacementField('${p.id}', 'packageLpa', parseFloat(this.value) || 0)" placeholder="LPA" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
+              <input type="date" value="${escapeHtml(p.joiningDate)}" oninput="updateDraftPlacementField('${p.id}', 'joiningDate', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    function toggleTeacherAddPlacementForm(forceState) {
+      const el = document.getElementById('teacherInlineAddPlacement');
+      const show = typeof forceState === 'boolean' ? forceState : el.classList.contains('hidden');
+      if (show) {
+        el.classList.remove('hidden');
+        document.getElementById('tpNewDate').value = new Date().toISOString().slice(0, 10);
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function teacherAddPlacementToDraft() {
+      const company = document.getElementById('tpNewCompany').value.trim();
+      const role = document.getElementById('tpNewRole').value.trim();
+      const pkg = parseFloat(document.getElementById('tpNewPackage').value);
+      const date = document.getElementById('tpNewDate').value;
+      const type = document.getElementById('tpNewType').value;
+      const status = document.getElementById('tpNewStatus').value;
+
+      if (!company || !role || isNaN(pkg) || pkg <= 0 || !date) {
+        showToast('Please enter Company, Role, Package (LPA), and Date.', 'error');
+        return;
+      }
+
+      draftPlacements.forEach((p) => { p.isCurrent = false; });
+      draftPlacements.unshift({
+        id: 'plc_' + Date.now(),
+        company,
+        role,
+        packageLpa: Number(pkg.toFixed(2)),
+        joiningDate: date,
+        employmentType: type,
+        location: '',
+        jobStatus: status,
+        offerLink: '',
+        notes: '',
+        verifiedByTeacher: true,
+        addedBy: 'Teacher',
+        isCurrent: true,
+        createdAt: Date.now(),
+      });
+
+      document.getElementById('teStatus').value = 'Placed';
+      document.getElementById('tpNewCompany').value = '';
+      document.getElementById('tpNewRole').value = '';
+      document.getElementById('tpNewPackage').value = '';
+      toggleTeacherAddPlacementForm(false);
+      renderDraftPlacements();
+    }
+
+    function toggleDraftPlacementVerify(plcId) {
+      const p = draftPlacements.find((item) => item.id === plcId);
+      if (p) {
+        p.verifiedByTeacher = !p.verifiedByTeacher;
+        renderDraftPlacements();
+      }
+    }
+
+    function updateDraftPlacementField(plcId, field, value) {
+      const p = draftPlacements.find((item) => item.id === plcId);
+      if (p) p[field] = value;
+    }
+
+    function removeDraftPlacement(plcId) {
+      draftPlacements = draftPlacements.filter((item) => item.id !== plcId);
+      if (draftPlacements.length > 0 && !draftPlacements.some((p) => p.isCurrent)) {
+        draftPlacements[0].isCurrent = true;
+      }
+      renderDraftPlacements();
+    }
+
+    async function handleTeacherEditSubmit(event) {
+      event.preventDefault();
+      const errBox = document.getElementById('teErrorBox');
+      errBox.classList.add('hidden');
+
+      const id = document.getElementById('teId').value;
+      const idx = students.findIndex((s) => s.id === id);
+      if (idx === -1) return;
+
+      const rollNo = document.getElementById('teRollNo').value.trim().toUpperCase();
+      const cgpa = parseFloat(document.getElementById('teCgpa').value);
+
+      try {
+        const data = await apiRequest(`/api/teacher/students/${encodeURIComponent(id)}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: document.getElementById('teName').value.trim(),
+            rollNo,
+            status: document.getElementById('teStatus').value,
+            department: document.getElementById('teDept').value,
+            gradYear: document.getElementById('teGradYear').value,
+            cgpa: isNaN(cgpa) ? 0 : Number(cgpa.toFixed(2)),
+            email: document.getElementById('teEmail').value.trim(),
+            phone: document.getElementById('tePhone').value.trim(),
+            resumeUrl: document.getElementById('teResume').value.trim(),
+            skills: document.getElementById('teSkills').value.split(',').map((s) => s.trim()).filter(Boolean),
+            verified: document.getElementById('teVerified').checked,
+            publicFeedback: document.getElementById('tePublicFeedback').value.trim(),
+            privateNotes: document.getElementById('tePrivateNotes').value.trim(),
+            placements: draftPlacements,
+          }),
+        });
+        students[idx] = data.student;
+        closeModal('teacherEditModal');
+        renderTeacherPortal();
+        showToast(`Saved updates for ${data.student.name}.`, 'success');
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    // Teacher Add Student Modal
+    function openTeacherAddStudentModal() {
+      document.getElementById('teacherAddStudentForm').reset();
+      document.getElementById('tasPin').value = '1234';
+      document.getElementById('tasError').classList.add('hidden');
+      openModal('teacherAddStudentModal');
+    }
+
+    async function handleTeacherAddStudent(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('tasError');
+      errEl.classList.add('hidden');
+
+      const rollNo = document.getElementById('tasRollNo').value.trim().toUpperCase();
+      const pin = document.getElementById('tasPin').value.trim();
+      if (!/^\d{4,6}$/.test(pin)) {
+        errEl.textContent = 'Access PIN must be 4–6 numeric digits.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const data = await apiRequest('/api/teacher/students', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('tasName').value.trim(),
+            rollNo,
+            pin,
+            email: document.getElementById('tasEmail').value.trim(),
+            phone: document.getElementById('tasPhone').value.trim(),
+            department: document.getElementById('tasDept').value,
+            gradYear: document.getElementById('tasGradYear').value,
+            cgpa: Number(parseFloat(document.getElementById('tasCgpa').value).toFixed(2)),
+            skills: document.getElementById('tasSkills').value.split(',').map((s) => s.trim()).filter(Boolean),
+            resumeUrl: document.getElementById('tasResume').value.trim(),
+          }),
+        });
+        students.unshift(data.student);
+        closeModal('teacherAddStudentModal');
+        renderTeacherPortal();
+        showToast(`Added ${data.student.name} (${data.student.rollNo}).`, 'success');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // DELETE, RESET DEMO DATA & CSV EXPORT
+    // =========================================================================
+    function openConfirmModal(type, targetId = null) {
+      const title = document.getElementById('confirmTitle');
+      const msg = document.getElementById('confirmMessage');
+      const btn = document.getElementById('confirmActionBtn');
+
+      if (type === 'delete') {
+        const s = students.find((item) => item.id === targetId);
+        if (!s) return;
+        title.textContent = 'Delete Student Record?';
+        msg.textContent = `This will permanently delete ${s.name} (${s.rollNo}) and all their placement history.`;
+        btn.textContent = 'Delete';
+        btn.onclick = async () => {
+          try {
+            await apiRequest(`/api/teacher/students/${encodeURIComponent(targetId)}`, {
+              method: 'DELETE',
+            });
+            students = students.filter((item) => item.id !== targetId);
+            closeModal('confirmModal');
+            renderTeacherPortal();
+            showToast(`Removed ${s.name}.`, 'info');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        };
+      } else if (type === 'reset') {
+        title.textContent = 'Reset Demo Data?';
+        msg.textContent = 'This will restore the default sample students in the database and overwrite current changes.';
+        btn.textContent = 'Reset Data';
+        btn.onclick = async () => {
+          try {
+            const data = await apiRequest('/api/teacher/reset-demo', {
+              method: 'POST',
+              body: JSON.stringify({}),
+            });
+            students = data.students || [];
+            closeModal('confirmModal');
+            resetTeacherFilters();
+            showToast('Demo student data has been restored.', 'info');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        };
+      }
+
+      openModal('confirmModal');
+    }
+
+    function exportToCSV() {
+      const records = getFilteredTeacherStudents();
+      if (records.length === 0) {
+        showToast('No student records to export.', 'error');
+        return;
+      }
+
+      const headers = [
+        'Roll No',
+        'Name',
+        'Email',
+        'Phone',
+        'Department',
+        'Grad Year',
+        'CGPA',
+        'Skills',
+        'Placement Status',
+        'Profile Verified',
+        'Current Company',
+        'Current Role',
+        'Package (LPA)',
+        'Joining Date',
+        'Employment Type',
+        'Job Status',
+        'Job Verified',
+        'Total Placements',
+        'Public Feedback',
+        'Private Notes',
+      ];
+
+      const escapeCsv = (val) => {
+        const str = String(val ?? '');
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+
+      const rows = records.map((s) => {
+        const active = getActivePlacement(s);
+        return [
+          s.rollNo,
+          s.name,
+          s.email,
+          s.phone,
+          s.department,
+          s.gradYear,
+          Number(s.cgpa).toFixed(2),
+          (s.skills || []).join('; '),
+          s.status,
+          s.verified ? 'Yes' : 'No',
+          active ? active.company : '',
+          active ? active.role : '',
+          active ? Number(active.packageLpa).toFixed(2) : '',
+          active ? active.joiningDate : '',
+          active ? active.employmentType : '',
+          active ? active.jobStatus : '',
+          active ? (active.verifiedByTeacher ? 'Yes' : 'Pending') : '',
+          (s.placements || []).length,
+          s.publicFeedback || '',
+          s.privateNotes || '',
+        ]
+          .map(escapeCsv)
+          .join(',');
+      });
+
+      const csvContent = [headers.map(escapeCsv).join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `placement_cell_report_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exported ${records.length} student record${records.length === 1 ? '' : 's'} to CSV.`, 'success');
+    }
+
+    // =========================================================================
+    // UI HELPERS: MODALS, TOASTS, FORMATTING & SANITIZATION
+    // =========================================================================
+    const MODAL_IDS = [
+      'studentAddPlacementModal',
+      'teacherEditModal',
+      'teacherAddStudentModal',
+      'confirmModal',
+    ];
+
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.add('hidden');
+
+      const anyOpen = MODAL_IDS.some((id) => {
+        const modal = document.getElementById(id);
+        return modal && !modal.classList.contains('hidden');
+      });
+      if (!anyOpen) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700',
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-sm font-medium flex items-center justify-between gap-3 animate-toast-in transition-opacity duration-300 ${styles[type] || styles.info
+        }`;
+      toast.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" class="opacity-75 hover:opacity-100 text-xs font-bold" aria-label="Dismiss">&times;</button>
+      `;
+
+      const dismiss = () => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 250);
+      };
+
+      toast.querySelector('button').addEventListener('click', dismiss);
+      container.appendChild(toast);
+      setTimeout(dismiss, 3500);
+    }
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return '';
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return 'N/A';
+      const parsed = new Date(dateStr + 'T00:00:00');
+      if (isNaN(parsed.getTime())) return escapeHtml(dateStr);
+      return parsed.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+    }
+
+    function getStatusBadgeClasses(status) {
+      switch (status) {
+        case 'Placed':
+          return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'Shortlisted':
+          return 'bg-amber-50 text-amber-700 border-amber-200';
+        case 'Interviewing':
+          return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        case 'Not Eligible':
+          return 'bg-rose-50 text-rose-700 border-rose-200';
+        default:
+          return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & GLOBAL EVENT LISTENERS
+    // =========================================================================
+    async function initApp() {
+      // Close modal when clicking backdrop
+      MODAL_IDS.forEach((id) => {
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal(id);
+          });
+        }
+      });
+
+      // Close open modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          MODAL_IDS.forEach((id) => closeModal(id));
+        }
+      });
+
+      if (window.location.protocol === 'file:') {
+        const warn = document.getElementById('backendWarningBanner');
+        if (warn) warn.classList.remove('hidden');
+        return;
+      }
+
+      // Restore active authenticated session if present
+      try {
+        const sessionData = await apiRequest('/api/auth/me');
+        if (sessionData.authenticated) {
+          if (sessionData.role === 'teacher') {
+            await enterTeacherPortal();
+          } else if (sessionData.role === 'student' && sessionData.student) {
+            enterStudentPortal(sessionData.student);
+          }
+        }
+      } catch (err) {
+        console.error('Session check failed:', err);
+        const warn = document.getElementById('backendWarningBanner');
+        if (warn) warn.classList.remove('hidden');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+
+</html>
